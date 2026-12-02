@@ -62,6 +62,7 @@
   "overrides": {
     "react-mentions": {
       "@babel/runtime": "7.26.10"
-    }
+    },
+    "axios": "1.21.0"
   }
 }
