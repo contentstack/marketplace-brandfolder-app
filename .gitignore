@@ -41,3 +41,4 @@ data.json
 tests/e2e/.state.json
 playwright-report/
 test-results/
+.cache_ggshield

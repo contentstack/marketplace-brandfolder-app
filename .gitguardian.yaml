@@ -1,0 +1,5 @@
+version: 2
+secret:
+  ignored_matches:
+    - name: "false positive - Generic Password detector matched the input-type check gr.type===\"password\"||gr.type===\"email\" in a bundled third-party library (minified index chunk); no literal value; reviewed by AppSec 2026-12-10"
+      match: b0d2f948fc23c6b4b13241033fdea50816c0160606db7e950c7b468caaaed44c
