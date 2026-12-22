@@ -1,3 +1,8 @@
+// react-router 7 needs these; jsdom does not provide them.
+const { TextEncoder, TextDecoder } = require("util");
+
+Object.assign(global, { TextEncoder, TextDecoder });
+
 /* Vite injects import.meta.env; Jest replaces import.meta via babel.config.js + this shim. */
 const viteEnv = Object.fromEntries(
   Object.entries(process.env).filter(([k]) => k.startsWith("VITE_"))

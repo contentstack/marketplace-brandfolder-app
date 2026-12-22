@@ -86,7 +86,7 @@ module.exports = {
     "\\.(css|less|scss)$": "<rootDir>/jest.CSStub.js",
     "\\.(svg)$": "<rootDir>/jest.CSStub.js",
     // Jest+jsdom resolves uuid to ESM browser build via "exports"; venus-components needs CJS.
-    "^uuid$": "<rootDir>/node_modules/uuid/dist/index.js",
+    "^uuid$": "<rootDir>/node_modules/uuid/dist/cjs/index.js",
     "^@brandfolder-panel/sdk$": "<rootDir>/jest.panelStub.js",
   },
 
