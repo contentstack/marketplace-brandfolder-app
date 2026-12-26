@@ -29,6 +29,13 @@ jest.mock("@brandfolder-panel/sdk", () => ({
 
 // eslint-disable-next-line import/first
 import App from "../../containers/App";
+// Loaded here, before the first test's clock starts; on a busy runner that alone can take seconds.
+// eslint-disable-next-line import/first
+import "../../containers/ConfigScreen";
+// eslint-disable-next-line import/first
+import "../../containers/CustomField";
+// eslint-disable-next-line import/first
+import "../../containers/SelectorPage";
 
 // eslint-disable-next-line no-underscore-dangle
 const { env } = (globalThis as any).__importMetaShim;

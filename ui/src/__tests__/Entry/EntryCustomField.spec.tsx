@@ -1,5 +1,8 @@
 /* eslint-disable global-require */
 import { waitFor } from "@testing-library/react";
+// Loaded here, before the first test's clock starts; on a busy runner that alone can take seconds.
+import "../../containers/App";
+import "../../containers/CustomField";
 
 const mockInit = jest.fn();
 jest.mock("@contentstack/app-sdk", () => ({
