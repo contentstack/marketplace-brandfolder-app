@@ -30,4 +30,6 @@ jobs:
       - run: npm run test:coverage
       # build runs prettier and eslint --fix first, then vite build
       - run: npm run build
+      # venus-components brings a require("void-elements"); if it reaches the browser, the app opens as a blank page.
+      - run: "! grep -rl 'require(\"void-elements\")' build --include='*.js'"
       # tests/e2e (Playwright) needs real Contentstack and Brandfolder accounts and is not run here
