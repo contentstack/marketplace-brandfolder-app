@@ -31,7 +31,7 @@ module.exports = {
   // The directory where Jest should output its coverage files
   coverageDirectory: "coverage",
   // ratchet target 90 — MKT-19993
-  coverageThreshold: { global: { lines: 72, branches: 78 } },
+  coverageThreshold: { global: { lines: 81, branches: 78 } },
 
   // An array of regexp pattern strings used to skip coverage collection
   // coveragePathIgnorePatterns: [
