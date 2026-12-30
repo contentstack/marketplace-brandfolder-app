@@ -18,12 +18,20 @@ module.exports = {
 
   // Indicates whether the coverage information should be collected while executing the test
   collectCoverage: true,
+  collectCoverageFrom: [
+    "src/**/*.{ts,tsx}",
+    "!src/**/__tests__/**",
+    "!src/**/*.d.ts",
+    "!src/common/types/**",
+  ],
 
   // An array of glob patterns indicating a set of files for which coverage information should be collected
   // collectCoverageFrom: undefined,
 
   // The directory where Jest should output its coverage files
   coverageDirectory: "coverage",
+  // ratchet target 90 — MKT-19993
+  coverageThreshold: { global: { lines: 81, branches: 78 } },
 
   // An array of regexp pattern strings used to skip coverage collection
   // coveragePathIgnorePatterns: [
@@ -78,7 +86,8 @@ module.exports = {
     "\\.(css|less|scss)$": "<rootDir>/jest.CSStub.js",
     "\\.(svg)$": "<rootDir>/jest.CSStub.js",
     // Jest+jsdom resolves uuid to ESM browser build via "exports"; venus-components needs CJS.
-    "^uuid$": "<rootDir>/node_modules/uuid/dist/index.js",
+    "^uuid$": "<rootDir>/node_modules/uuid/dist/cjs/index.js",
+    "^@brandfolder-panel/sdk$": "<rootDir>/jest.panelStub.js",
   },
 
   // An array of regexp pattern strings, matched against all module paths before considered 'visible' to the module loader
@@ -186,4 +195,6 @@ module.exports = {
 
   // Whether to use watchman for file crawling
   // watchman: true,
+  // The first render of the design library can take over 5 seconds on a busy CI machine
+  testTimeout: 30000,
 };
